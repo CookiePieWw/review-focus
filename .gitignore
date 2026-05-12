@@ -1,0 +1,4 @@
+node_modules/
+out/
+*.vsix
+.vscode/review-focus.json

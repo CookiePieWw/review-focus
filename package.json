@@ -1,0 +1,55 @@
+{
+  "name": "review-focus",
+  "displayName": "Review Focus",
+  "description": "Navigate git diffs hunk-by-hunk and record position for coding agents",
+  "version": "0.1.0",
+  "publisher": "review-focus",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "extensionDependencies": [
+    "vscode.git"
+  ],
+  "activationEvents": [
+    "onCommand:reviewFocus.nextHunk",
+    "onCommand:reviewFocus.prevHunk"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "reviewFocus.nextHunk",
+        "title": "Review Focus: Next Hunk"
+      },
+      {
+        "command": "reviewFocus.prevHunk",
+        "title": "Review Focus: Previous Hunk"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "reviewFocus.nextHunk",
+        "key": "ctrl+shift+]",
+        "mac": "cmd+shift+]"
+      },
+      {
+        "command": "reviewFocus.prevHunk",
+        "key": "ctrl+shift+[",
+        "mac": "cmd+shift+["
+      }
+    ]
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/node": "^18.0.0",
+    "@types/vscode": "^1.75.0",
+    "@vscode/vsce": "^3.9.1",
+    "typescript": "^5.3.0"
+  }
+}
